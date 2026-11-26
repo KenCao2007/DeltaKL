@@ -1,4 +1,4 @@
-# Self-Improving Long-Horizon Reasoning by Learning Summaries from Local Continuations
+# DeltaKL: Self-Improving Long-Horizon Reasoning by Learning Summaries from Local Continuations
 
 [Paper (arXiv:2611.31621)](https://arxiv.org/abs/2611.31621)
 
@@ -8,11 +8,11 @@ evaluating **TruSuCo** (truncate, summarize, continue) against vanilla reasoning
 
 | Setting     | Solver                        | Summarizer                | Summary layout | Training states       | Paper    | Released summarizer                                          |
 | ----------- | ----------------------------- | ------------------------- | -------------- | --------------------- | -------- | ------------------------------------------------------------ |
-| `maths_r1`  | DeepSeek-R1-Distill-Qwen-1.5B | Qwen3-1.7B (non-thinking) | sink8          | 2,514 (DeepScaleR)    | Table 1a | [`kencao2007/trusuco-summarizer-qwen3-1.7b-r1-math`](https://huggingface.co/kencao2007/trusuco-summarizer-qwen3-1.7b-r1-math) |
-| `maths_q4b` | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | sink8          | 2,490 (DeepScaleR)    | Table 1b | [`kencao2007/trusuco-summarizer-qwen3-4b-math`](https://huggingface.co/kencao2007/trusuco-summarizer-qwen3-4b-math) |
-| `zebra`     | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | sink8          | 2,383 (Reasoning Gym) | Table 1c | [`kencao2007/trusuco-summarizer-qwen3-4b-zebra`](https://huggingface.co/kencao2007/trusuco-summarizer-qwen3-4b-zebra) |
-| `sokoban`   | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | append         | 1,932 (Reasoning Gym) | Table 1c | [`kencao2007/trusuco-summarizer-qwen3-4b-sokoban`](https://huggingface.co/kencao2007/trusuco-summarizer-qwen3-4b-sokoban) |
-| `futoshiki` | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | append         | 2,351 (Reasoning Gym) | Table 1c | [`kencao2007/trusuco-summarizer-qwen3-4b-futoshiki`](https://huggingface.co/kencao2007/trusuco-summarizer-qwen3-4b-futoshiki) |
+| `maths_r1`  | DeepSeek-R1-Distill-Qwen-1.5B | Qwen3-1.7B (non-thinking) | sink8          | 2,514 (DeepScaleR)    | Table 1a | [`KenCao2007/DeltaKL-summarizer-qwen3-1.7b-r1-math`](https://huggingface.co/KenCao2007/DeltaKL-summarizer-qwen3-1.7b-r1-math) |
+| `maths_q4b` | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | sink8          | 2,490 (DeepScaleR)    | Table 1b | [`KenCao2007/DeltaKL-summarizer-qwen3-4b-math`](https://huggingface.co/KenCao2007/DeltaKL-summarizer-qwen3-4b-math) |
+| `zebra`     | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | sink8          | 2,383 (Reasoning Gym) | Table 1c | [`KenCao2007/DeltaKL-summarizer-qwen3-4b-zebra`](https://huggingface.co/KenCao2007/DeltaKL-summarizer-qwen3-4b-zebra) |
+| `sokoban`   | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | append         | 1,932 (Reasoning Gym) | Table 1c | [`KenCao2007/DeltaKL-summarizer-qwen3-4b-sokoban`](https://huggingface.co/KenCao2007/DeltaKL-summarizer-qwen3-4b-sokoban) |
+| `futoshiki` | Qwen3-4B-Instruct-2507        | Qwen3-4B-Instruct-2507    | append         | 2,351 (Reasoning Gym) | Table 1c | [`KenCao2007/DeltaKL-summarizer-qwen3-4b-futoshiki`](https://huggingface.co/KenCao2007/DeltaKL-summarizer-qwen3-4b-futoshiki) |
 
 Detailed values for hyperparameters are in [`scripts/settings.sh`](scripts/settings.sh).
 
@@ -22,7 +22,7 @@ Our recommended starting point is to download a trained summarizer and evaluate 
 environment (below), on one GPU per shard (the paper used H100 80GB):
 
 ```bash
-TRAINED=kencao2007/trusuco-summarizer-qwen3-4b-zebra BUDGET=32768 scripts/eval.sh zebra main   # Base, Trained, Delethink, RC
+TRAINED=KenCao2007/DeltaKL-summarizer-qwen3-4b-zebra BUDGET=32768 scripts/eval.sh zebra main   # Base, Trained, Delethink, RC
 BUDGET=32768 scripts/eval.sh zebra single                                                        # Single
 scripts/score.sh zebra                                                       # scoring environment: Table 1 rows at 32k
 ```
@@ -38,7 +38,7 @@ SHARD` runs one) that can run on separate GPUs; outputs go to `work/SETTING/eval
 | Artifact                                                     | Where                                                        |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Trained summarizers (step 80 of each run, bf16), one per setting | Hugging Face Hub, see the table above                        |
-| Evaluation sets: AIME 2024/2025/2026 (90), BeyondAIME (100), HMMT Feb 2025 (30), Zebra / Sokoban / Futoshiki test sets (192 each) | `data/eval/`, and the Hugging Face dataset [`kencao2007/trusuco-eval`](https://huggingface.co/datasets/kencao2007/trusuco-eval) (with each source's license) |
+| Evaluation sets: AIME 2024/2025/2026 (90), BeyondAIME (100), HMMT Feb 2025 (30), Zebra / Sokoban / Futoshiki test sets (192 each) | `data/eval/`, and the Hugging Face dataset [`KenCao2007/DeltaKL-eval`](https://huggingface.co/datasets/KenCao2007/DeltaKL-eval) (with each source's license) |
 | Reasoning Gym training pools (2,400 puzzles each, with generator config and seed per row) | `data/train/`                                                |
 | DeepScaleR problems held out of training, and the paper's state selections | `data/train/`                                                |
 
@@ -127,7 +127,7 @@ step 80 is the released checkpoint; the learning rate is constant, so this is th
 ## License
 
 The code and the released models are under the [Apache License 2.0](LICENSE). The evaluation sets in `data/eval/`
-keep their sources' licenses (see the [dataset card](https://huggingface.co/datasets/kencao2007/trusuco-eval)): AIME 2025,
+keep their sources' licenses (see the [dataset card](https://huggingface.co/datasets/KenCao2007/DeltaKL-eval)): AIME 2025,
 AIME 2026 and HMMT February 2025 (MathArena) are CC BY-NC-SA 4.0, BeyondAIME (ByteDance Seed) is CC0 1.0, the AIME 2024
 source states no license, and the Reasoning Gym sets generated for this paper are CC BY 4.0. The RC baseline prompts in
 `trusuco/rc_prompts/` are adapted from [Reasoning Cache](https://github.com/IanYHWu/rc) (one word changed).
