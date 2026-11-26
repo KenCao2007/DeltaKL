@@ -1,0 +1,10 @@
+# Evaluation and precompute environment of the paper (vLLM 0.19). Python 3.11, CUDA 12.8 wheels.
+# The paper's environment was a conda-packed build of exactly this install; eval-constraints.txt pins everything pip
+# resolved then:  pip install -r requirements/eval.txt -c requirements/eval-constraints.txt
+vllm==0.19.0
+torch==2.10.0
+transformers==4.57.1
+math-verify==0.8.0
+pandas
+pyarrow
+datasets

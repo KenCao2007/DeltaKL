@@ -1,0 +1,7 @@
+# Scoring environment that produced the paper's tables (CPU only). Python 3.12.
+math-verify==0.9.0
+latex2sympy2_extended==1.11.0
+sympy==1.14.0
+antlr4-python3-runtime==4.13.2
+reasoning-gym==0.1.25
+numpy

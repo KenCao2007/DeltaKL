@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trusuco"
+version = "0.1.0"
+description = "TruSuCo: truncate, summarize, continue -- summarizer RL with the Delta-KL reward and multi-round evaluation"
+license = {text = "Apache-2.0"}
+readme = "README.md"
+requires-python = ">=3.10"
+# Three environments with different pins (requirements/eval.txt, requirements/score.txt, docker/train.Dockerfile);
+# install this package into each with `pip install -e . --no-deps`.
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["trusuco*"]
+
+[tool.setuptools.package-data]
+trusuco = ["rc_prompts/*.txt"]
